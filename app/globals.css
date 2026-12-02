@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
+/*
+  Palette taken from the supplied logo.
+  The page uses the logo's dark plate: black through plum, with magenta at the corners.
+  Text uses the footer scale: near-white titles, soft white body, quieter notes.
+  Blue and magenta stay on buttons, icons, and rules.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --page: transparent;
+  --heading: #4eb2ff;
+  --gold: #4eb2ff;
+  --ink: #e8e6e9;
+  --muted: #b7b3b8;
+  --copy-blue: #b7b3b8;
+  --accent-red: #ff4d96;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-page: var(--page);
+  --color-heading: var(--heading);
+  --color-gold: var(--gold);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-copy-blue: var(--copy-blue);
+  --color-accent-red: var(--accent-red);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  color-scheme: dark;
+}
+
+::selection {
+  background: #0084ff;
+  color: white;
+}
+
+/* Lets a service band show the logo gradient instead of painting a light block. */
+.bg-ember {
+  background-color: transparent;
+}
+
+/* Desktop links and the mobile menu button trade places at 1280px. */
+.nav-desktop {
+  display: none;
+}
+
+.nav-toggle {
+  display: inline-flex;
+}
+
+@media (min-width: 1280px) {
+  .nav-desktop {
+    display: block;
+  }
+
+  .nav-toggle,
+  .nav-mobile-panel {
+    display: none;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0d010b;
+  background-image:
+    radial-gradient(72% 85% at 0% 0%, #bf025e 0%, rgba(191, 2, 94, 0.45) 24%, transparent 58%),
+    radial-gradient(68% 80% at 100% 100%, #e40272 0%, rgba(228, 2, 114, 0.42) 22%, transparent 56%),
+    radial-gradient(42% 48% at 100% 0%, #4e012b 0%, transparent 62%),
+    linear-gradient(118deg, #170215 0%, #0d010b 40%, #130610 68%, #2f011d 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-geist-sans), sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--heading);
+  outline-offset: 3px;
+}
+
+/* Lets a section show the logo gradient instead of painting its own plate. */
+.bg-night {
+  background: transparent;
+}
+
+/* Frosted card on the dark gradient. .glass-lift adds the hover rise. */
+.glass {
+  background: rgb(14 2 12 / 0.78);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.32);
+  backdrop-filter: blur(18px);
+}
+
+.glass-lift {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease;
+}
+
+.glass-lift:hover {
+  transform: translateY(-6px);
+  background: rgb(42 4 28 / 0.78);
+  border-color: rgb(228 2 114 / 0.55);
+  box-shadow: 0 22px 50px rgb(228 2 114 / 0.22);
+}
+
+/* Dark form controls. Extra classes can still be added in the markup. */
+.field {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(10 1 10 / 0.88);
+  padding: 0.7rem 0.85rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.field::placeholder {
+  color: #b89aab;
+}
+
+.field:focus {
+  border-color: var(--heading);
+  box-shadow: 0 0 0 3px rgb(78 178 255 / 0.22);
+  outline: none;
 }
