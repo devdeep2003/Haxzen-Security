@@ -33,8 +33,8 @@ Colors and the font are defined in `app/globals.css`.
 | `muted` | `#b7b3b8` | Body copy, the same soft white as the footer links |
 | `copy-blue` | `#b7b3b8` | Same soft white, used by older body classes |
 | `accent-red` | `#ff4d96` | Magenta for dots and the footer rule, not for text |
-| body background | `#0d010b` with magenta blooms `#bf025e` and `#e40272` | The logo plate |
-| `.glass` | frosted dark card | Content cards, forms, and the legal column |
+| body background | `#07080d` with a soft glow behind the hero | Product-site page, in the spirit of snyk.io |
+| `.glass` | flat dark card `#101218` | Content cards, forms, and the legal column |
 
 Buttons and number badges use solid logo blue `#0077ee` or magenta `#d4147a` so the white label stays readable.
 

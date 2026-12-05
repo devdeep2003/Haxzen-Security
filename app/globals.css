@@ -1,18 +1,17 @@
 @import "tailwindcss";
 
 /*
-  Palette taken from the supplied logo.
-  The page uses the logo's dark plate: black through plum, with magenta at the corners.
-  Text uses the footer scale: near-white titles, soft white body, quieter notes.
-  Blue and magenta stay on buttons, icons, and rules.
+  Dark product site, in the same spirit as snyk.io:
+  near-black page, a soft glow behind the hero, flat cards, quiet type.
+  Blue and magenta stay on buttons, icons, and small marks.
 */
 :root {
   --page: transparent;
   --heading: #4eb2ff;
   --gold: #4eb2ff;
-  --ink: #e8e6e9;
-  --muted: #b7b3b8;
-  --copy-blue: #b7b3b8;
+  --ink: #ececee;
+  --muted: #a1a1aa;
+  --copy-blue: #a1a1aa;
   --accent-red: #ff4d96;
 }
 
@@ -64,12 +63,10 @@ html {
 }
 
 body {
-  background-color: #0d010b;
+  background-color: #07080d;
   background-image:
-    radial-gradient(72% 85% at 0% 0%, #bf025e 0%, rgba(191, 2, 94, 0.45) 24%, transparent 58%),
-    radial-gradient(68% 80% at 100% 100%, #e40272 0%, rgba(228, 2, 114, 0.42) 22%, transparent 56%),
-    radial-gradient(42% 48% at 100% 0%, #4e012b 0%, transparent 62%),
-    linear-gradient(118deg, #170215 0%, #0d010b 40%, #130610 68%, #2f011d 100%);
+    radial-gradient(820px 420px at 50% -8%, rgba(92, 70, 255, 0.28), transparent 62%),
+    radial-gradient(640px 320px at 78% 0%, rgba(0, 119, 238, 0.14), transparent 58%);
   background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-geist-sans), sans-serif;
@@ -93,31 +90,29 @@ button:focus-visible {
   background: transparent;
 }
 
-/* Frosted card on the dark gradient. .glass-lift adds the hover rise. */
+/* Flat dark card. .glass-lift adds a short hover rise. */
 .glass {
-  background: rgb(14 2 12 / 0.78);
-  border: 1px solid rgb(255 255 255 / 0.14);
-  box-shadow: 0 16px 40px rgb(0 0 0 / 0.32);
-  backdrop-filter: blur(18px);
+  background: #101218;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: none;
 }
 
 .glass-lift {
-  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease;
+  transition: transform 220ms ease, border-color 220ms ease, background 220ms ease;
 }
 
 .glass-lift:hover {
-  transform: translateY(-6px);
-  background: rgb(42 4 28 / 0.78);
-  border-color: rgb(228 2 114 / 0.55);
-  box-shadow: 0 22px 50px rgb(228 2 114 / 0.22);
+  transform: translateY(-4px);
+  background: #161822;
+  border-color: rgb(255 255 255 / 0.18);
 }
 
 /* Dark form controls. Extra classes can still be added in the markup. */
 .field {
   width: 100%;
   border-radius: 0.5rem;
-  border: 1px solid rgb(255 255 255 / 0.16);
-  background: rgb(10 1 10 / 0.88);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: #0c0e14;
   padding: 0.7rem 0.85rem;
   font-size: 0.875rem;
   line-height: 1.4;

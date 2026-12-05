@@ -9,8 +9,8 @@ type ButtonLinkProps = {
 };
 
 const variants = {
-  gold: "bg-[#0077ee] text-white shadow-[0_10px_28px_rgba(0,119,238,0.35)] hover:bg-[#0066d6]",
-  outline: "border border-white/70 text-white hover:bg-white hover:text-black",
+  gold: "bg-[#0077ee] text-white hover:bg-[#0066d6]",
+  outline: "border border-white/15 bg-white/5 text-white hover:bg-white/10",
 };
 
 /**
@@ -27,7 +27,7 @@ export function ButtonLink({
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center justify-center rounded-md px-5 py-3 text-sm font-semibold tracking-wide transition duration-200",
+        "inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium transition duration-200",
         variants[variant],
         className,
       )}

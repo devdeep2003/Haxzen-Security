@@ -16,7 +16,8 @@ type HeroProps = {
 };
 
 /**
- * Dark rounded hero used on the Home page.
+ * Home opening, laid out like a product site: headline and actions first,
+ * then a wide framed photograph underneath.
  * The primary button opens the contact page. The secondary button stays on Home.
  */
 export function Hero({
@@ -26,34 +27,34 @@ export function Hero({
   secondaryAction,
 }: HeroProps) {
   return (
-    <section className="pb-6 mt-8">
+    <section className="pt-16 pb-8 md:pt-24 md:pb-14">
       <Container>
-        <div className="relative min-h-[540px] overflow-hidden rounded-[28px] shadow-[0_30px_80px_rgba(0,0,0,0.45)] ring-1 ring-white/10 md:min-h-[580px]">
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <h1 className="text-5xl leading-[1.02] font-semibold tracking-tight text-white sm:text-6xl md:text-7xl">
+            {title}
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-white/60 md:text-lg">
+            {description}
+          </p>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <ButtonLink href={primaryAction.href}>{primaryAction.label}</ButtonLink>
+            {secondaryAction ? (
+              <ButtonLink href={secondaryAction.href} variant="outline">
+                {secondaryAction.label}
+              </ButtonLink>
+            ) : null}
+          </div>
+        </Reveal>
+
+        <div className="relative mx-auto mt-14 aspect-[16/8] overflow-hidden rounded-2xl border border-white/10 shadow-[0_40px_120px_rgba(0,0,0,0.45)]">
           <Image
             src="/images/hero-ops.jpg"
             alt="A dark operations room with cyan network maps on the screens"
             fill
             priority
-            className="object-cover"
+            className="object-cover object-[center_35%]"
             sizes="(min-width: 1280px) 1120px, 100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/25" />
-          <Reveal className="relative flex min-h-[540px] flex-col justify-end px-6 pt-28 pb-10 sm:px-10 md:min-h-[580px] md:px-14 md:pb-14">
-            <h1 className="max-w-xl text-5xl leading-[0.95] font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
-              {title}
-            </h1>
-            <p className="mt-6 max-w-xl text-sm leading-7 text-white/70 sm:text-base">
-              {description}
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href={primaryAction.href}>{primaryAction.label}</ButtonLink>
-              {secondaryAction ? (
-                <ButtonLink href={secondaryAction.href} variant="outline">
-                  {secondaryAction.label}
-                </ButtonLink>
-              ) : null}
-            </div>
-          </Reveal>
         </div>
       </Container>
     </section>

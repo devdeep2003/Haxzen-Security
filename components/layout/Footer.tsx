@@ -21,7 +21,7 @@ const legalLinks = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#12010e]/55 backdrop-blur-xl">
+    <footer className="border-t border-white/10 bg-[#07080d]">
       <Container className="pt-12 pb-8">
         <div className="grid items-start gap-10 sm:grid-cols-3 sm:gap-8">
           <div id="contact">
@@ -67,8 +67,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 h-[3px] w-full bg-gradient-to-r from-accent-red to-heading" />
-        <p className="pt-6 text-center text-sm tracking-wide text-white/55">
+        <div className="mt-10 h-px w-full bg-white/10" />
+        <p className="pt-6 text-center text-sm tracking-wide text-white/45">
           © 2026 HAXZEN.SECURITY. All rights reserved. Every Vulnerability
           Matters. Every Defence Counts.
         </p>

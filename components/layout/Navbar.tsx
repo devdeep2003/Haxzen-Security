@@ -30,7 +30,7 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#12010e]/75 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#07080d]/80 backdrop-blur-xl">
       <Container className="flex h-[4.5rem] items-center gap-6">
         <Logo />
 
@@ -47,8 +47,8 @@ export function Navbar() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "whitespace-nowrap border-b-2 pb-1 text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors hover:text-white",
-                      active ? "border-white text-white" : "border-transparent text-white/70",
+                      "whitespace-nowrap text-sm font-medium transition-colors hover:text-white",
+                      active ? "text-white" : "text-white/60",
                     )}
                   >
                     {item.label}
@@ -58,6 +58,13 @@ export function Navbar() {
             })}
           </ul>
         </nav>
+
+        <Link
+          href="/contact-us"
+          className="nav-desktop ml-4 shrink-0 rounded-full bg-[#0077ee] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#0066d6]"
+        >
+          Get a Free Assessment
+        </Link>
 
         <button
           type="button"
@@ -75,7 +82,7 @@ export function Navbar() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile"
-          className="nav-mobile-panel border-t border-white/10 bg-[#12010e]/92 backdrop-blur-xl"
+          className="nav-mobile-panel border-t border-white/10 bg-[#07080d]"
         >
           <Container className="py-3">
             <ul className="flex flex-col">
@@ -87,7 +94,7 @@ export function Navbar() {
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "block border-l-2 py-3 pl-3 text-sm font-semibold tracking-[0.12em] uppercase",
+                        "block border-l-2 py-3 pl-3 text-sm font-medium",
                         active ? "border-white text-white" : "border-transparent text-white/70",
                       )}
                     >
@@ -97,6 +104,12 @@ export function Navbar() {
                 );
               })}
             </ul>
+            <Link
+              href="/contact-us"
+              className="mt-2 inline-flex rounded-full bg-[#0077ee] px-4 py-2 text-sm font-medium text-white"
+            >
+              Get a Free Assessment
+            </Link>
           </Container>
         </nav>
       ) : null}
